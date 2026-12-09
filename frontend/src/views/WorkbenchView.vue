@@ -12,6 +12,7 @@
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
+        <button v-if="meta.key === 'soil'" class="btn" data-testid="open-soil-review" type="button" @click="openReview">复核待办</button>
         <button
           v-if="hasCrossModules"
           class="btn"
@@ -23,6 +24,10 @@
         </button>
       </div>
     </header>
+
+    <!-- 土壤复核办理整体按需异步加载：打开土壤列表不传输复核脚本 -->
+    <component :is="reviewPanel" v-if="reviewPanel" @close="reviewPanel = null" />
+
 
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
@@ -125,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 
 import {
   createEntry,
@@ -165,6 +170,15 @@ const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+// 土壤复核办理面板：默认不加载，点击时才动态拉取复核脚本（主包不含复核代码）
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const reviewPanel = shallowRef<any>(null)
+async function openReview() {
+  if (!reviewPanel.value) {
+    const mod = await import('@/views/SoilReviewPanel.vue')
+    reviewPanel.value = mod.default
+  }
+}
 const showCrossPanel = ref(false)
 
 // 跨模块关联

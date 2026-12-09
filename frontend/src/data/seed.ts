@@ -205,6 +205,24 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "负责人": "土壤检测样例3",
       "生效版本": "土壤检测样例3",
       "附注": "土壤检测样例3"
+    },
+    {
+      "id": 4,
+      "status": "已确认",
+      "pending": false,
+      "abnormal": true,
+      "采样编号": "SO-56-Q1",
+      "有机质": "21.4",
+      "重金属": "168",
+    },
+    {
+      "id": 5,
+      "status": "待确认",
+      "pending": true,
+      "abnormal": false,
+      "采样编号": "SO-56-Q2",
+      "有机质": "19.8",
+      "重金属": "72",
     }
   ],
   "patrol": [
@@ -328,6 +346,22 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "负责人": "分析报告样例3",
       "生效版本": "分析报告样例3",
       "附注": "分析报告样例3"
+    },
+    {
+      "id": 4,
+      "status": "草稿",
+      "pending": true,
+      "abnormal": true,
+      "样本编号": "SO-56-Q1",
+      "登记编号": "RPT-SO56Q1",
+    },
+    {
+      "id": 5,
+      "status": "草稿",
+      "pending": true,
+      "abnormal": false,
+      "样本编号": "SO-56-Q2",
+      "登记编号": "RPT-SO56Q2",
     }
   ],
   "photo": [

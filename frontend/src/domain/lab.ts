@@ -68,4 +68,3 @@ export function createAuditForLabReport(labRow: EntryRow): EntryRow | null {
   saveRows('audit', [...auditRows, audit])
   return audit
 }
-

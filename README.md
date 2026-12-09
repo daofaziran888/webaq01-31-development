@@ -70,3 +70,16 @@ npm run build
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
 - 想回到初始数据：清掉浏览器里 `enviro-monitor-desk:entries` 这一项，或调用 `resetModule(模块)`。
+
+### 土壤复核办理（按需加载）
+
+土壤检测页（`/soil`）的「复核待办」按钮打开土壤复核办理面板，与原采样一一对应：
+分开展示土壤原读数、分析报告返回的实际办理结果、仍需补齐的材料；复核结果落到「数据审核」待办。
+
+- 复核面板与明细整体按需异步加载（`SoilReviewPanel.vue`、`SoilReviewDetail.vue`
+  及 `domain/soil-review.ts` 明细层），打开土壤列表不传输这些脚本，点开复核才拉取。
+- 轻量工作台逻辑在 `domain/soil-review-board.ts`，明细办理逻辑在 `domain/soil-review.ts`，
+  两者都只按完整编号精确匹配，`SO-56-Q1` 与 `SO-56-Q2` 的报告不互用。
+- 同一份报告（按报告号）并发确认只生成一份待审核；实际审核结果按报告号精确查回。
+- 传输预算：土壤列表入口脚本 gzip ≤ 55287 B；复核跟办脚本 gzip ≤ 45900 B。
+
